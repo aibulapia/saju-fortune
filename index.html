@@ -67,6 +67,12 @@ to{opacity:1;transform:none}
 .detail summary{cursor:pointer;padding:17px 0;font-weight:800}
 .detail p{color:#6c7580;font-size:14px;line-height:1.75}
 .today-date{color:#ead39a;font-weight:750}
+.elements-panel{margin:18px 0 28px;padding:22px;border:1px solid #eee7da;border-radius:20px;background:#fff}
+.elements-panel h3{margin:0 0 12px}
+.elements-panel .el-row{display:grid;grid-template-columns:48px minmax(0,1fr) 35px;align-items:center;gap:10px;margin:11px 0;font-size:14px}
+.elements-panel .el-track{height:12px;border-radius:99px;background:#f2eee5;overflow:hidden}
+.elements-panel .el-fill{display:block;height:100%;border-radius:99px;background:#ae8951}
+.elements-panel .el-note{margin:12px 0 0;color:#6c7580;font-size:12px;line-height:1.7}
 .nav-mobile{display:none}
 .small{font-size:12px;color:#87909a}
 .hidden{display:none!important}
@@ -94,10 +100,11 @@ to{opacity:1;transform:none}
 <body><div class="app"><aside class="sidebar"><div class="brand">四柱 · 나의 사주 이야기<small>태어난 날에 담긴 나만의 이야기</small></div><div class="menu"><button data-go="home" class="active">⌂ &nbsp; 홈</button><button data-go="input">✎ &nbsp; 내 사주</button><button data-go="today">☀ &nbsp; 오늘 운세</button></div><p class="foot">로그인 없이 이용할 수 있습니다.<br/>입력 정보는 이 브라우저에 저장됩니다.</p></aside><main class="main">
 <section id="home" class="page active"><div class="hero"><div class="eyebrow">MY SAJU STORY</div><h1>오늘은 어떤 좋은 일이<br/>있을까요?</h1><p>어려운 사주 용어 대신, 편안하고 쉬운 이야기로<br/>나를 알아가는 시간을 준비했어요.</p><button class="primary" data-go="input">내 사주 시작하기 →</button></div><div class="cards"><article class="card"><div class="mark">☯</div><h3>나의 사주</h3><p>태어난 날을 바탕으로 내 이야기를 시작해요.</p><button data-go="input">살펴보기 →</button></article><article class="card"><div class="mark">☀</div><h3>오늘의 운세</h3><p>오늘 하루를 위한 짧고 따뜻한 이야기를 만나요.</p><button data-go="today">확인하기 →</button></article></div><p class="small" style="margin-top:24px">이 앱은 전통 명리학을 소재로 한 참고·오락용 서비스입니다.</p></section>
 <section id="input" class="page"><div class="eyebrow">MY PROFILE</div><h2 class="heading">태어난 날을 알려주세요</h2><p class="muted">몇 가지만 입력하면 됩니다. 태어난 시간을 몰라도 괜찮아요.</p><form id="birth-form" class="form-card"><div class="field"><label class="legend">성별</label><div class="options" data-group="gender"><button type="button" class="option selected" data-value="male">남성</button><button type="button" class="option" data-value="female">여성</button></div></div><div class="field"><label class="legend">양력 / 음력</label><div class="options" data-group="calendar"><button type="button" class="option selected" data-value="solar">양력</button><button type="button" class="option" data-value="lunar">음력</button><button type="button" class="option" data-value="leap">음력 윤달</button></div></div><div class="field"><label for="birthDate" class="legend">생년월일</label><input type="date" id="birthDate" required max="2026-12-06"/><p class="hint">음력·윤달은 한국 음력표로 변환합니다. 연도·절입 경계 등 일부 구간은 추가 검증 전까지 표시하지 않습니다.</p></div><div class="field"><label class="legend">태어난 시간</label><div class="options" data-group="known"><button type="button" class="option selected" data-value="no">모름</button><button type="button" class="option" data-value="yes">알고 있음</button></div><div id="timeBox" class="hidden" style="margin-top:12px"><label id="birthTimeLabel" class="small">출생시각</label><div class="birth-time-selects" role="group" aria-labelledby="birthTimeLabel"><select id="birthPeriod" aria-label="오전 또는 오후"><option value="">오전/오후</option><option value="am">오전</option><option value="pm">오후</option></select><select id="birthHour" aria-label="출생 시"><option value="">시</option></select><select id="birthMinute" aria-label="출생 분"><option value="">분</option></select></div><input type="hidden" id="birthTime"/></div></div><div class="notice">🔒 출생정보는 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 정보도 삭제됩니다.</div><div class="actions"><button type="submit" class="primary">정보 저장하고 계속 →</button><button type="button" id="clear" class="secondary">저장정보 삭제</button></div><div id="formMessage" class="small" role="status" aria-live="polite" style="margin-top:13px"></div></form></section>
-<section id="result" class="page"><div class="eyebrow">MY SAJU</div><h2 class="heading">나의 사주 이야기</h2><p class="muted" id="profileSummary">저장된 출생정보를 확인하세요.</p><span class="status" id="calcStatus">사주 계산 준비 중</span><div class="section"><h3>사주팔자</h3><div class="pillars"><div class="pillar">시주<b id="pillar-hour">—</b></div><div class="pillar">일주<b id="pillar-day">—</b></div><div class="pillar">월주<b id="pillar-month">—</b></div><div class="pillar">년주<b id="pillar-year">—</b></div></div><div class="placeholder" id="calcExplain">출생정보를 입력하면 검증 가능한 사주 기둥을 표시합니다.</div></div><h3>AI가 들려주는 나의 이야기</h3><div class="notice">아직 AI API가 연결되지 않았습니다. 아래는 앞으로 제공할 해석의 목차입니다.</div><details class="detail"><summary>나의 성격과 기질</summary><p>사주 원국을 분석하여 나의 기질과 강점을 쉽게 설명합니다.</p></details><details class="detail"><summary>재물과 경제</summary><p>재물과 관련된 전통 명리학 해석을 참고용으로 제공합니다.</p></details><details class="detail"><summary>직업과 적성</summary><p>타고난 성향을 바탕으로 직업과 적성에 관한 내용을 풀이합니다.</p></details><details class="detail"><summary>연애와 인간관계</summary><p>관계와 소통에 관한 참고용 해석을 제공합니다.</p></details><div class="actions"><button class="primary" data-go="today">오늘의 운세 보기 →</button><button class="secondary" data-go="input">출생정보 수정</button></div></section>
+<section id="result" class="page"><div class="eyebrow">MY SAJU</div><h2 class="heading">나의 사주 이야기</h2><p class="muted" id="profileSummary">저장된 출생정보를 확인하세요.</p><span class="status" id="calcStatus">사주 계산 준비 중</span><div class="section"><h3>사주팔자</h3><div class="pillars"><div class="pillar">시주<b id="pillar-hour">—</b></div><div class="pillar">일주<b id="pillar-day">—</b></div><div class="pillar">월주<b id="pillar-month">—</b></div><div class="pillar">년주<b id="pillar-year">—</b></div></div><div class="placeholder" id="calcExplain">출생정보를 입력하면 검증 가능한 사주 기둥을 표시합니다.</div></div><div id="elementAnalysis" class="elements-panel hidden" aria-live="polite"><h3>오행 한눈에 보기</h3><p class="small" id="elementStatus"></p><div id="elementRows"></div><p class="el-note" id="elementNote"></p></div><h3>AI가 들려주는 나의 이야기</h3><div class="notice">아직 AI API가 연결되지 않았습니다. 아래는 앞으로 제공할 해석의 목차입니다.</div><details class="detail"><summary>나의 성격과 기질</summary><p>사주 원국을 분석하여 나의 기질과 강점을 쉽게 설명합니다.</p></details><details class="detail"><summary>재물과 경제</summary><p>재물과 관련된 전통 명리학 해석을 참고용으로 제공합니다.</p></details><details class="detail"><summary>직업과 적성</summary><p>타고난 성향을 바탕으로 직업과 적성에 관한 내용을 풀이합니다.</p></details><details class="detail"><summary>연애와 인간관계</summary><p>관계와 소통에 관한 참고용 해석을 제공합니다.</p></details><div class="actions"><button class="primary" data-go="today">오늘의 운세 보기 →</button><button class="secondary" data-go="input">출생정보 수정</button></div></section>
 <section id="today" class="page"><div class="eyebrow">TODAY'S STORY</div><h2 class="heading">오늘의 운세</h2><p class="muted">하루의 시작을 가볍게 읽는 시간</p><div class="hero" style="min-height:200px"><div class="today-date" id="dateLabel"></div><h1 style="font-size:29px">오늘의 이야기를<br/>준비하고 있어요</h1><p>정확한 일진 계산과 AI 풀이가 연결되면<br/>이곳에 나만의 오늘 운세가 나타납니다.</p></div><div class="cards"><div class="card"><div class="mark">◈</div><h3>재물운</h3><p>오늘의 재물 흐름</p></div><div class="card"><div class="mark">✧</div><h3>직장·사업운</h3><p>일과 관련한 하루의 흐름</p></div><div class="card"><div class="mark">♡</div><h3>애정운</h3><p>인연과 관계 이야기</p></div><div class="card"><div class="mark">☼</div><h3>대인관계운</h3><p>사람들과의 소통</p></div></div><div class="notice" style="margin-top:20px">만세력 계산 일부가 연결되었습니다. 개인 운세 AI 기능은 아직 연결되지 않았습니다.</div><div class="actions"><button class="secondary" data-go="input">내 정보 확인</button></div></section>
 </main></div><nav class="nav-mobile" aria-label="하단 메뉴"><button data-go="home" class="active"><span class="emoji">⌂</span>홈</button><button data-go="input"><span class="emoji">☯</span>내 사주</button><button data-go="today"><span class="emoji">☀</span>오늘 운세</button></nav>
 <script src="./manse-engine.js"></script>
+<script src="./saju-analysis.js"></script>
 <script>
 (()=>{'use strict';const KEY='my-saju-profile-v1';let state={gender:'male',calendar:'solar',known:'no'};const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];function go(p){if(p==='input'&&localStorage.getItem(KEY)&&!location.hash){/* normal navigation */}if(p==='result'&&!localStorage.getItem(KEY))p='input';$$('.page').forEach(el=>el.classList.toggle('active',el.id===p));$$('[data-go]').forEach(el=>el.classList.toggle('active',el.dataset.go===p||(p==='result'&&el.dataset.go==='input')));history.replaceState(null,'','#'+p);window.scrollTo(0,0)}function choose(group,val){state[group]=val;$$(`[data-group="${group}"] button`).forEach(el=>{const yes=el.dataset.value===val;el.classList.toggle('selected',yes);el.setAttribute('aria-pressed',String(yes))});if(group==='calendar'){const input=$('#birthDate');const v=input.value;input.type=val==='solar'?'date':'text';input.placeholder=val==='solar'?'':'예: 2020-02-30';input.inputMode=val==='solar'?'none':'numeric';input.value=v;}$('#timeBox').classList.toggle('hidden',state.known!=='yes');$('#birthPeriod').required=state.known==='yes';$('#birthHour').required=state.known==='yes';$('#birthMinute').required=state.known==='yes'}$$('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b)choose(g.dataset.group,b.dataset.value)}));function timeToSelects(value){
  const match=/^(\d{2}):(\d{2})$/.exec(value||'');
@@ -119,13 +126,37 @@ function syncTime(){
 for(let hour=1;hour<=12;hour++){$('#birthHour').add(new Option(String(hour).padStart(2,'0')+'시',String(hour).padStart(2,'0')))}
 for(let minute=0;minute<60;minute++){$('#birthMinute').add(new Option(String(minute).padStart(2,'0')+'분',String(minute).padStart(2,'0')))}
 for(const id of ['#birthPeriod','#birthHour','#birthMinute'])$(id).addEventListener('change',syncTime);
-function hydrate(data){if(!data)return;for(const k of ['gender','calendar','known']){if(data[k]&&$$(`[data-group="${k}"] button`).some(b=>b.dataset.value===data[k]))choose(k,data[k])}$('#birthDate').value=data.date||'';timeToSelects(data.time);refresh(data)}function renderManse(d){const ids=['hour','day','month','year'];
+function renderElements(calc){
+  const panel=$('#elementAnalysis'),rows=$('#elementRows');
+  rows.replaceChildren();panel.classList.add('hidden');
+  if(!calc||!window.SajuAnalysis||!calc.pillars||calc.status==='error')return;
+  const a=window.SajuAnalysis.analyze(calc.pillars);
+  if(a.status==='invalid'||a.status==='unavailable')return;
+  const labels=['목','화','토','금','수'];
+  const frag=document.createDocumentFragment();
+  for(const name of labels){
+    const line=document.createElement('div');line.className='el-row';
+    const title=document.createElement('strong');title.textContent=name;
+    const track=document.createElement('div');track.className='el-track';
+    const fill=document.createElement('span');fill.className='el-fill';
+    fill.style.width=(a.counts[name]/8*100)+'%';
+    track.appendChild(fill);
+    const count=document.createElement('span');count.textContent=String(a.counts[name]);
+    line.append(title,track,count);frag.appendChild(line);
+  }
+  rows.appendChild(frag);
+  $('#elementStatus').textContent=a.complete?'천간·지지 8글자 기준':('확인된 '+a.counted+'/8글자만 표시 · 일부 기둥 미산출');
+  $('#elementNote').textContent=a.note+(a.complete?'':' 미산출 기둥의 오행은 0개로 확정된 것이 아닙니다.');
+  panel.classList.remove('hidden');
+}
+function hydrate(data){if(!data)return;for(const k of ['gender','calendar','known']){if(data[k]&&$$(`[data-group="${k}"] button`).some(b=>b.dataset.value===data[k]))choose(k,data[k])}$('#birthDate').value=data.date||'';timeToSelects(data.time);refresh(data)}function renderManse(d){renderElements(null);const ids=['hour','day','month','year'];
   ids.forEach(k=>$('#pillar-'+k).textContent='—');
   if(!d){$('#calcStatus').textContent='출생정보 없음';$('#calcExplain').textContent='출생정보를 입력하면 계산 가능한 기둥을 표시합니다.';return;}
   if(!window.SajuManse){$('#calcStatus').textContent='계산 자료를 불러오지 못함';$('#calcExplain').textContent='만세력 데이터를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.';return;}
   const result=window.SajuManse.calculate(d);
   if(result.status==='error'){$('#calcStatus').textContent='계산 보류';$('#calcExplain').textContent=result.message;return;}
   ids.forEach(k=>$('#pillar-'+k).textContent=result.pillars[k]||'—');
+  renderElements(result);
   $('#calcStatus').textContent=result.status==='partial'?'일부 계산 · 검증 중':'사주 계산 · 관법 검증 중';
   const lines=[`양력 환산: ${result.solar}`,`시험 계산 범위: ${result.dataRange}`,...result.warnings];
   $('#calcExplain').textContent=lines.join(' / ');
