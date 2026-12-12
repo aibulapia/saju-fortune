@@ -1,9 +1,12 @@
-/* SajuManse v0.2 — local calculation, experimental verified ranges; no external requests.
+/* SajuManse v0.3 — local calculation, experimental verified ranges; no external requests.
  * Lunar table: KoreanLunarCalendar (usingsky/korean_lunar_calendar_py), 1961–2050.
  * KoreanLunarCalendar copyright (c) 2016 Jinil Lee (usingsky), MIT license.
  * Solar terms: Swiss Ephemeris 2.10.03 apparent Sun longitude, 12 monthly 'jeol' terms,
  * computed in UTC and rounded to nearest minute; near boundaries intentionally withheld.
  * Known policy gaps: historical time/DST, true solar-time correction, ja-si day boundary.
+ * Hour pillars are shown ONLY where all assumed Korean correction scenarios
+ * (-75 to +20 min relative to legal time) agree; this is a conservative
+ * engineering safety window, NOT a selected birth-location/solar-time doctrine.
  */
 (function (root) {
 'use strict';
@@ -60,6 +63,22 @@ function solarFromLunar(y,m,d,leap){
 }
 function index60(n){return ((n%60)+60)%60;}
 function ganji(n){const i=index60(n);return STEM[i%10]+BRANCH[i%12];}
+// Conservative hour-pillar intersection without choosing an unsettled doctrine.
+// Applied to Korean births outside excluded DST years; the wide correction
+// interval covers the nominal Korean-longitude mean-solar offset and an extra
+// allowance for equation of time. It does NOT resolve unrecorded birthplace.
+function conservativeHour(dayIndex, hour, minute){
+ const base=hour*60+minute;
+ const possible=[base-75,base+20];
+ // Never assert a day stem if a possible correction crosses a civil day.
+ if(possible[0]<0||possible[1]>=1440||hour===23)return null;
+ const branchOf=t=>Math.floor(((t+60)%1440)/120);
+ const first=branchOf(possible[0]),last=branchOf(possible[1]);
+ if(first!==last)return null;
+ const dayStem=index60(dayIndex)%10;
+ const hourStem=((dayStem%5)*2+first)%10;
+ return STEM[hourStem]+BRANCH[first];
+}
 function parseDate(s){
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
  if(!m)return null;
@@ -105,17 +124,20 @@ function getProfileResult(profile){
  const monthStem=(2*(yIndex%5)+2+monthSeq)%10;
  const monthBranch=(monthSeq+2)%12;
  const dayNo=Math.round((dayUTC-Date.UTC(2000,0,1))/DAY);
- const dayGanji=ganji(54+dayNo); // 2000-01-01 戊午
+ const dayIndex=index60(54+dayNo);
+ const dayGanji=ganji(dayIndex); // 2000-01-01 戊午
  const ambiguousDay=known&&h===23;
  const warnings=[];
  if(near)warnings.push('절입 시각과 가까워 년주·월주는 추가 검증 후 표시됩니다.');
  if(ambiguousDay)warnings.push('23시 출생의 일주 변경 관법이 확정되지 않아 일주를 표시하지 않습니다.');
  if(!known)warnings.push('출생시간 미상: 자시 경계의 일주와 시주는 확정할 수 없습니다.');
- if(known)warnings.push('시각 보정 관법이 미확정이므로 시주는 표시하지 않습니다.');
- return {status:near||ambiguousDay?'partial':'ok',
+ const hourGanji=known&&!ambiguousDay?conservativeHour(dayIndex,h,minute):null;
+ if(known&&hourGanji)warnings.push('시주는 한국 출생시각 보정 후보가 모두 일치하는 구간에서만 잠정 표시합니다. 출생지역·관법 확정 전 검증값입니다.');
+ else if(known)warnings.push('시각 보정 관법·자시 경계가 미확정이므로 해당 시주는 표시하지 않습니다.');
+ return {status:near||ambiguousDay||(known&&!hourGanji)?'partial':'ok',
    solar:`${y}-${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,
-   pillars:{year:near?null:ganji(yIndex),month:near?null:STEM[monthStem]+BRANCH[monthBranch],day:ambiguousDay?null:dayGanji,hour:null},
-   warnings,ruleVersion:'preview-0.2',dataRange:'1962–2050 (1987–1988 보류)'};
+   pillars:{year:near?null:ganji(yIndex),month:near?null:STEM[monthStem]+BRANCH[monthBranch],day:ambiguousDay?null:dayGanji,hour:hourGanji},
+   warnings,ruleVersion:'preview-0.3',dataRange:'1962–2050 (1987–1988 보류)'};
 }
-root.SajuManse=Object.freeze({calculate:getProfileResult,lunarToSolar:solarFromLunar,terms:termMinute,version:'0.2.0'});
+root.SajuManse=Object.freeze({calculate:getProfileResult,lunarToSolar:solarFromLunar,terms:termMinute,version:'0.3.0'});
 })(typeof window!=='undefined'?window:globalThis);
