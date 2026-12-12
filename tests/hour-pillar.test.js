@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict');require('./manse-engine.js');
+const assert=require('node:assert/strict');require('../manse-engine.js');
 const calc=(date,time='12:00',known='yes')=>globalThis.SajuManse.calculate({calendar:'solar',date,time,known});
 assert.deepEqual(calc('1970-02-22','16:38').pillars,{year:'庚戌',month:'戊寅',day:'癸酉',hour:'庚申'});
 assert.equal(calc('1970-02-22','16:10').pillars.hour,null);
