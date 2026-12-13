@@ -52,9 +52,9 @@ export default async function handler(request){
   '필수 기본 규칙: 金生水, 水生木, 木生火, 火生土, 土生金; 木剋土, 土剋水, 水剋火, 火剋金, 金剋木.',
   '癸水 기준 庚=正印, 戊=正官, 火=財星, 木=食傷. 酉는 金이며 申 지장간에 火는 없습니다.',
   '겉오행 개수만으로 신강·신약·용신 확정 불가. 출생지역·시간 보정이 미상인 잠정 계산이라는 한계를 밝혀 주세요.',
-  '정해진 다섯 JSON 키(summary,personality,career,wealth,relationships)에 각각 2~3문장, 80~130자 정도로 간결하게 작성하세요.',
+  '정해진 다섯 JSON 키(summary,personality,career,wealth,relationships) 각각 1~2문장, 65~95자 내외로 쓰세요. 다섯 항목 합계 400~500자를 목표로 하며 전체 600자를 넘기지 마세요.',
   '중학생도 이해할 쉬운 한국어 존댓말로 작성하세요. 한자와 전문 용어는 꼭 필요할 때만 사용하고 바로 뜻을 설명하세요. 재물·건강·인생사·직업을 예언하지 말고 취업/투자/의료 결정을 권하지 마세요.',
-  '긴 서론, 과장된 칭찬, 반복 문구는 빼고 바로 핵심부터 이야기하세요. 부적절한 단정 대신 ~로 해석하기도 합니다 식의 표현을 사용하세요.',
+  '휴대폰에서 1~2화면에 읽도록 짧고 쉽게 작성하세요. 각 항목에 제목을 반복하지 말고, 서론·긴 목록·과장된 칭찬·반복 문구는 빼세요. 부적절한 단정 대신 ~로 해석하기도 합니다 식의 표현을 사용하세요.',
   '사주팔자: '+JSON.stringify(data.pillars),
   '천간·지지 겉오행 집계: '+JSON.stringify(data.counts),
   EXPLAIN
@@ -63,7 +63,7 @@ export default async function handler(request){
  try{
   remote=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
    method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},
-   body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.35,maxOutputTokens:1200,responseMimeType:'application/json'}}),
+   body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.35,maxOutputTokens:1100,responseMimeType:'application/json'}}),
    signal:AbortSignal.timeout(25000)
   });
  }catch{return json({error:'UPSTREAM_UNAVAILABLE',message:'AI 연결에 실패했습니다.'},503);}
