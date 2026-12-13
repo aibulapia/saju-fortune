@@ -73,6 +73,9 @@ to{opacity:1;transform:none}
 .elements-panel .el-track{height:12px;border-radius:99px;background:#f2eee5;overflow:hidden}
 .elements-panel .el-fill{display:block;height:100%;border-radius:99px;background:#ae8951}
 .elements-panel .el-note{margin:12px 0 0;color:#6c7580;font-size:12px;line-height:1.7}
+.ai-result{margin:14px 0}.ai-result article{border:1px solid #eee6d8;border-radius:14px;background:#fff;padding:17px;margin:10px 0}
+.ai-result h4{margin:0 0 8px;color:#253954}.ai-result p{margin:0;color:#526277;line-height:1.8;white-space:pre-wrap}
+.ai-result .small{margin:12px 0}
 .nav-mobile{display:none}
 .small{font-size:12px;color:#87909a}
 .hidden{display:none!important}
@@ -100,7 +103,7 @@ to{opacity:1;transform:none}
 <body><div class="app"><aside class="sidebar"><div class="brand">四柱 · 나의 사주 이야기<small>태어난 날에 담긴 나만의 이야기</small></div><div class="menu"><button data-go="home" class="active">⌂ &nbsp; 홈</button><button data-go="input">✎ &nbsp; 내 사주</button><button data-go="today">☀ &nbsp; 오늘 운세</button></div><p class="foot">로그인 없이 이용할 수 있습니다.<br/>입력 정보는 이 브라우저에 저장됩니다.</p></aside><main class="main">
 <section id="home" class="page active"><div class="hero"><div class="eyebrow">MY SAJU STORY</div><h1>오늘은 어떤 좋은 일이<br/>있을까요?</h1><p>어려운 사주 용어 대신, 편안하고 쉬운 이야기로<br/>나를 알아가는 시간을 준비했어요.</p><button class="primary" data-go="input">내 사주 시작하기 →</button></div><div class="cards"><article class="card"><div class="mark">☯</div><h3>나의 사주</h3><p>태어난 날을 바탕으로 내 이야기를 시작해요.</p><button data-go="input">살펴보기 →</button></article><article class="card"><div class="mark">☀</div><h3>오늘의 운세</h3><p>오늘 하루를 위한 짧고 따뜻한 이야기를 만나요.</p><button data-go="today">확인하기 →</button></article></div><p class="small" style="margin-top:24px">이 앱은 전통 명리학을 소재로 한 참고·오락용 서비스입니다.</p></section>
 <section id="input" class="page"><div class="eyebrow">MY PROFILE</div><h2 class="heading">태어난 날을 알려주세요</h2><p class="muted">몇 가지만 입력하면 됩니다. 태어난 시간을 몰라도 괜찮아요.</p><form id="birth-form" class="form-card"><div class="field"><label class="legend">성별</label><div class="options" data-group="gender"><button type="button" class="option selected" data-value="male">남성</button><button type="button" class="option" data-value="female">여성</button></div></div><div class="field"><label class="legend">양력 / 음력</label><div class="options" data-group="calendar"><button type="button" class="option selected" data-value="solar">양력</button><button type="button" class="option" data-value="lunar">음력</button><button type="button" class="option" data-value="leap">음력 윤달</button></div></div><div class="field"><label for="birthDate" class="legend">생년월일</label><input type="date" id="birthDate" required max="2026-12-06"/><p class="hint">음력·윤달은 한국 음력표로 변환합니다. 연도·절입 경계 등 일부 구간은 추가 검증 전까지 표시하지 않습니다.</p></div><div class="field"><label class="legend">태어난 시간</label><div class="options" data-group="known"><button type="button" class="option selected" data-value="no">모름</button><button type="button" class="option" data-value="yes">알고 있음</button></div><div id="timeBox" class="hidden" style="margin-top:12px"><label id="birthTimeLabel" class="small">출생시각</label><div class="birth-time-selects" role="group" aria-labelledby="birthTimeLabel"><select id="birthPeriod" aria-label="오전 또는 오후"><option value="">오전/오후</option><option value="am">오전</option><option value="pm">오후</option></select><select id="birthHour" aria-label="출생 시"><option value="">시</option></select><select id="birthMinute" aria-label="출생 분"><option value="">분</option></select></div><input type="hidden" id="birthTime"/></div></div><div class="notice">🔒 출생정보는 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 정보도 삭제됩니다.</div><div class="actions"><button type="submit" class="primary">정보 저장하고 계속 →</button><button type="button" id="clear" class="secondary">저장정보 삭제</button></div><div id="formMessage" class="small" role="status" aria-live="polite" style="margin-top:13px"></div></form></section>
-<section id="result" class="page"><div class="eyebrow">MY SAJU</div><h2 class="heading">나의 사주 이야기</h2><p class="muted" id="profileSummary">저장된 출생정보를 확인하세요.</p><span class="status" id="calcStatus">사주 계산 준비 중</span><div class="section"><h3>사주팔자</h3><div class="pillars"><div class="pillar">시주<b id="pillar-hour">—</b></div><div class="pillar">일주<b id="pillar-day">—</b></div><div class="pillar">월주<b id="pillar-month">—</b></div><div class="pillar">년주<b id="pillar-year">—</b></div></div><div class="placeholder" id="calcExplain">출생정보를 입력하면 검증 가능한 사주 기둥을 표시합니다.</div></div><div id="elementAnalysis" class="elements-panel hidden" aria-live="polite"><h3>오행 한눈에 보기</h3><p class="small" id="elementStatus"></p><div id="elementRows"></div><p class="el-note" id="elementNote"></p></div><h3>AI가 들려주는 나의 이야기</h3><div class="notice">아직 AI API가 연결되지 않았습니다. 아래는 앞으로 제공할 해석의 목차입니다.</div><details class="detail"><summary>나의 성격과 기질</summary><p>사주 원국을 분석하여 나의 기질과 강점을 쉽게 설명합니다.</p></details><details class="detail"><summary>재물과 경제</summary><p>재물과 관련된 전통 명리학 해석을 참고용으로 제공합니다.</p></details><details class="detail"><summary>직업과 적성</summary><p>타고난 성향을 바탕으로 직업과 적성에 관한 내용을 풀이합니다.</p></details><details class="detail"><summary>연애와 인간관계</summary><p>관계와 소통에 관한 참고용 해석을 제공합니다.</p></details><div class="actions"><button class="primary" data-go="today">오늘의 운세 보기 →</button><button class="secondary" data-go="input">출생정보 수정</button></div></section>
+<section id="result" class="page"><div class="eyebrow">MY SAJU</div><h2 class="heading">나의 사주 이야기</h2><p class="muted" id="profileSummary">저장된 출생정보를 확인하세요.</p><span class="status" id="calcStatus">사주 계산 준비 중</span><div class="section"><h3>사주팔자</h3><div class="pillars"><div class="pillar">시주<b id="pillar-hour">—</b></div><div class="pillar">일주<b id="pillar-day">—</b></div><div class="pillar">월주<b id="pillar-month">—</b></div><div class="pillar">년주<b id="pillar-year">—</b></div></div><div class="placeholder" id="calcExplain">출생정보를 입력하면 검증 가능한 사주 기둥을 표시합니다.</div></div><div id="elementAnalysis" class="elements-panel hidden" aria-live="polite"><h3>오행 한눈에 보기</h3><p class="small" id="elementStatus"></p><div id="elementRows"></div><p class="el-note" id="elementNote"></p></div><h3>AI가 들려주는 나의 이야기</h3><div class="notice" id="aiIntro">Gemini 무료 API 연결 준비 중입니다. 사주팔자 4개가 모두 계산된 경우에만 AI 풀이를 요청할 수 있습니다. 요청하면 사주 원국만 Google에 전송되며, 원본 생년월일·성별·출생시간은 보내지 않습니다.</div><div class="actions"><button type="button" class="primary" id="aiGenerate" disabled>Gemini AI 사주 풀이 보기</button></div><p id="aiMessage" class="small" role="status" aria-live="polite"></p><div id="aiInterpretation" class="ai-result hidden" aria-live="polite"></div><details class="detail ai-preview"><summary>나의 성격과 기질</summary><p>사주 원국을 분석하여 나의 기질과 강점을 쉽게 설명합니다.</p></details><details class="detail ai-preview"><summary>재물과 경제</summary><p>재물과 관련된 전통 명리학 해석을 참고용으로 제공합니다.</p></details><details class="detail ai-preview"><summary>직업과 적성</summary><p>타고난 성향을 바탕으로 직업과 적성에 관한 내용을 풀이합니다.</p></details><details class="detail ai-preview"><summary>연애와 인간관계</summary><p>관계와 소통에 관한 참고용 해석을 제공합니다.</p></details><div class="actions"><button class="primary" data-go="today">오늘의 운세 보기 →</button><button class="secondary" data-go="input">출생정보 수정</button></div></section>
 <section id="today" class="page"><div class="eyebrow">TODAY'S STORY</div><h2 class="heading">오늘의 운세</h2><p class="muted">하루의 시작을 가볍게 읽는 시간</p><div class="hero" style="min-height:200px"><div class="today-date" id="dateLabel"></div><h1 style="font-size:29px">오늘의 이야기를<br/>준비하고 있어요</h1><p>정확한 일진 계산과 AI 풀이가 연결되면<br/>이곳에 나만의 오늘 운세가 나타납니다.</p></div><div class="cards"><div class="card"><div class="mark">◈</div><h3>재물운</h3><p>오늘의 재물 흐름</p></div><div class="card"><div class="mark">✧</div><h3>직장·사업운</h3><p>일과 관련한 하루의 흐름</p></div><div class="card"><div class="mark">♡</div><h3>애정운</h3><p>인연과 관계 이야기</p></div><div class="card"><div class="mark">☼</div><h3>대인관계운</h3><p>사람들과의 소통</p></div></div><div class="notice" style="margin-top:20px">만세력 계산 일부가 연결되었습니다. 개인 운세 AI 기능은 아직 연결되지 않았습니다.</div><div class="actions"><button class="secondary" data-go="input">내 정보 확인</button></div></section>
 </main></div><nav class="nav-mobile" aria-label="하단 메뉴"><button data-go="home" class="active"><span class="emoji">⌂</span>홈</button><button data-go="input"><span class="emoji">☯</span>내 사주</button><button data-go="today"><span class="emoji">☀</span>오늘 운세</button></nav>
 <script src="./manse-engine.js"></script>
@@ -149,7 +152,26 @@ function renderElements(calc){
   $('#elementNote').textContent=a.note+(a.complete?'':' 미산출 기둥의 오행은 0개로 확정된 것이 아닙니다.');
   panel.classList.remove('hidden');
 }
-function hydrate(data){if(!data)return;for(const k of ['gender','calendar','known']){if(data[k]&&$$(`[data-group="${k}"] button`).some(b=>b.dataset.value===data[k]))choose(k,data[k])}$('#birthDate').value=data.date||'';timeToSelects(data.time);refresh(data)}function renderManse(d){renderElements(null);const ids=['hour','day','month','year'];
+function hydrate(data){if(!data)return;for(const k of ['gender','calendar','known']){if(data[k]&&$$(`[data-group="${k}"] button`).some(b=>b.dataset.value===data[k]))choose(k,data[k])}$('#birthDate').value=data.date||'';timeToSelects(data.time);refresh(data)}let aiPillars=null;
+function renderAiOutput(data){
+ const wrap=$('#aiInterpretation');wrap.replaceChildren();
+ if(!data||typeof data!=='object')return;
+ const names=[['summary','종합 풀이'],['personality','성격과 기질'],['career','직업과 적성'],['wealth','재물과 경제'],['relationships','애정과 인간관계']];
+ const frag=document.createDocumentFragment();
+ for(const [key,label] of names){
+  if(typeof data[key]!=='string')return;
+  const el=document.createElement('article'),head=document.createElement('h4'),para=document.createElement('p');
+  head.textContent=label;para.textContent=data[key];el.append(head,para);frag.appendChild(el);
+ }
+ wrap.appendChild(frag);wrap.classList.remove('hidden');
+ $('.ai-preview').forEach(x=>x.classList.add('hidden'));
+}
+function resetAi(){
+ aiPillars=null;$('#aiGenerate').disabled=true;$('#aiMessage').textContent='';
+ $('#aiInterpretation').replaceChildren();$('#aiInterpretation').classList.add('hidden');
+ $('.ai-preview').forEach(x=>x.classList.remove('hidden'));
+}
+function renderManse(d){resetAi();renderElements(null);const ids=['hour','day','month','year'];
   ids.forEach(k=>$('#pillar-'+k).textContent='—');
   if(!d){$('#calcStatus').textContent='출생정보 없음';$('#calcExplain').textContent='출생정보를 입력하면 계산 가능한 기둥을 표시합니다.';return;}
   if(!window.SajuManse){$('#calcStatus').textContent='계산 자료를 불러오지 못함';$('#calcExplain').textContent='만세력 데이터를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.';return;}
@@ -157,11 +179,33 @@ function hydrate(data){if(!data)return;for(const k of ['gender','calendar','know
   if(result.status==='error'){$('#calcStatus').textContent='계산 보류';$('#calcExplain').textContent=result.message;return;}
   ids.forEach(k=>$('#pillar-'+k).textContent=result.pillars[k]||'—');
   renderElements(result);
+  if(['year','month','day','hour'].every(k=>typeof result.pillars[k]==='string'&&result.pillars[k].length===2)){
+    aiPillars={...result.pillars};$('#aiGenerate').disabled=false;
+    try{const saved=sessionStorage.getItem('my-saju-ai-v05:'+Object.values(aiPillars).join('-'));
+      if(saved){const obj=JSON.parse(saved);if(obj&&obj.v===1&&obj.result)renderAiOutput(obj.result);}
+    }catch(e){/* Session storage is optional. */}
+  }
   $('#calcStatus').textContent=result.status==='partial'?'일부 계산 · 검증 중':'사주 계산 · 관법 검증 중';
   const lines=[`양력 환산: ${result.solar}`,`시험 계산 범위: ${result.dataRange}`,...result.warnings];
   $('#calcExplain').textContent=lines.join(' / ');
 }
 function refresh(d){const sex=d.gender==='female'?'여성':'남성';const cal={solar:'양력',lunar:'음력',leap:'음력 윤달'}[d.calendar]||'미확인';$('#profileSummary').textContent=`${sex} · ${cal} ${d.date||''} · ${d.known==='yes'?(d.time||'시간 미입력'):'출생시간 모름'}`;renderManse(d);}try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.version===1)hydrate(d);}}catch(e){$('#formMessage').textContent='이전 정보를 불러오지 못했습니다. 다시 입력할 수 있습니다.'}$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>['year','month','day'].includes(x.type)).map(x=>[x.type,x.value]));$('#birthDate').max=`${p.year}-${p.month}-${p.day}`;}$('#birth-form').addEventListener('submit',e=>{e.preventDefault();const date=$('#birthDate').value;const time=$('#birthTime').value;if(!date){$('#formMessage').textContent='생년월일을 입력해 주세요.';return}if(state.known==='yes'&&!time){$('#formMessage').textContent='태어난 시간을 입력하거나 ‘모름’을 선택해 주세요.';return}const d={version:1,...state,date,time:state.known==='yes'?time:null};const c=window.SajuManse?.calculate(d);if(c?.status==='error'&&!c.message.includes('검증이 아직 완료되지')){$('#formMessage').textContent=c.message;return;}try{localStorage.setItem(KEY,JSON.stringify(d));$('#formMessage').textContent='출생정보를 이 브라우저에 저장했습니다.';refresh(d);go('result')}catch(err){$('#formMessage').textContent='브라우저 저장이 제한되어 있습니다. 저장되지 않았습니다.'}});
+$('#aiGenerate').addEventListener('click',async()=>{
+ if(!aiPillars)return;
+ if(!confirm('사주팔자 4개 기둥을 Google Gemini API에 전송하여 풀이를 생성할까요? (생년월일·성별·출생시간은 전송하지 않습니다.)'))return;
+ const btn=$('#aiGenerate');btn.disabled=true;$('#aiMessage').textContent='AI 풀이를 생성하고 있습니다.';
+ try{
+  const res=await fetch('/.netlify/functions/saju-ai',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({pillars:aiPillars}),cache:'no-store'});
+  const data=await res.json();
+  if(!res.ok)throw Error(typeof data.message==='string'?data.message:'AI 풀이를 이용할 수 없습니다.');
+  if(!data.interpretation)throw Error('AI 응답 형식이 올바르지 않습니다.');
+  renderAiOutput(data.interpretation);
+  $('#aiMessage').textContent='AI 사주 풀이가 완료되었습니다. 전통 명리학 참고·오락용 해석이며 정확한 미래 예측이 아닙니다.';
+  try{sessionStorage.setItem('my-saju-ai-v05:'+Object.values(aiPillars).join('-'),JSON.stringify({v:1,result:data.interpretation}));}catch(e){}
+ }catch(e){$('#aiMessage').textContent=e.message||'AI 연결 오류가 발생했습니다. 기존 사주 계산은 계속 이용할 수 있습니다.';}
+ finally{btn.disabled=!aiPillars;}
+});
 $('#clear').addEventListener('click',()=>{if(!confirm('이 브라우저에 저장된 출생정보를 삭제할까요?'))return;try{localStorage.removeItem(KEY);$('#birth-form').reset();timeToSelects(null);state={gender:'male',calendar:'solar',known:'no'};for(const [k,v] of Object.entries(state))choose(k,v);$('#formMessage').textContent='저장정보를 삭제했습니다.';$('#profileSummary').textContent='저장된 정보가 없습니다.';renderManse(null)}catch(e){$('#formMessage').textContent='저장정보를 삭제하지 못했습니다.'}});
 $('#dateLabel').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());const h=location.hash.slice(1);go(['home','input','result','today'].includes(h)?h:'home')})();
 </script></body></html>
