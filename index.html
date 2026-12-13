@@ -167,12 +167,12 @@ function renderAiOutput(data){
   head.textContent=label;para.textContent=data[key];el.append(head,para);frag.appendChild(el);
  }
  wrap.appendChild(frag);wrap.classList.remove('hidden');
- $('.ai-preview').forEach(x=>x.classList.add('hidden'));
+ $$('.ai-preview').forEach(x=>x.classList.add('hidden'));
 }
 function resetAi(){
  aiPillars=null;$('#aiGenerate').disabled=true;$('#aiMessage').textContent='';
  $('#aiInterpretation').replaceChildren();$('#aiInterpretation').classList.add('hidden');
- $('.ai-preview').forEach(x=>x.classList.remove('hidden'));
+ $$('.ai-preview').forEach(x=>x.classList.remove('hidden'));
 }
 function renderManse(d){resetAi();renderElements(null);const ids=['hour','day','month','year'];
   ids.forEach(k=>$('#pillar-'+k).textContent='—');
